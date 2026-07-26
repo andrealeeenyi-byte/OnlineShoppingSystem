@@ -22,3 +22,10 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Eclipse project files (machine-specific, not needed by other members)
+bin/            # compiled .class files from Eclipse's build output
+.settings/      # Eclipse's internal project settings/preferences
+.classpath      # Eclipse's classpath config, specific to each person's setup
+.project        # Eclipse's project descriptor, can conflict between members
+.metadata/      # Eclipse workspace metadata (if workspace is inside repo)
