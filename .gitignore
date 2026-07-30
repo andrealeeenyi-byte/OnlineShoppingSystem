@@ -29,3 +29,4 @@ bin/            # compiled .class files from Eclipse's build output
 .classpath      # Eclipse's classpath config, specific to each person's setup
 .project        # Eclipse's project descriptor, can conflict between members
 .metadata/      # Eclipse workspace metadata (if workspace is inside repo)
+/bin/
