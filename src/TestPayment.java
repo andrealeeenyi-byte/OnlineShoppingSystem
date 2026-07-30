@@ -1,11 +1,11 @@
+
 import exception.InvalidPaymentException;
+import java.util.ArrayList;
+import java.util.List;
 import payment.CashOnDelivery;
 import payment.CreditCardPayment;
 import payment.EWalletPayment;
 import payment.Payment;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class TestPayment {
 
