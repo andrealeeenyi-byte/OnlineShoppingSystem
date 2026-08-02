@@ -2,19 +2,6 @@ package payment;
 
 import exception.InvalidPaymentException;
 
-/**
- * Base class for all payment types.
- *
- * Holds the data and validation logic common to every payment method
- * (an id, an amount, and a payer name), and provides default versions
- * of processPayment() and generateReceipt(). Each subclass overrides
- * these two methods with its own version.
- *
- * Because these methods are overridden differently in each subclass,
- * code that only knows about "a Payment" can still call
- * payment.processPayment() and get the correct, type-specific
- * behaviour at runtime. That is runtime polymorphism.
- */
 public class Payment {
 
     protected final String paymentId;
@@ -31,11 +18,6 @@ public class Payment {
         this.processed = false;
     }
 
-    /**
-     * Validation shared by every payment type. Subclasses call this
-     * (via the constructor chain) and then add their own extra checks
-     * on top of it.
-     */
     private void validateCommon(String paymentId, double amount, String payerName)
             throws InvalidPaymentException {
         if (paymentId == null || paymentId.isBlank()) {
@@ -50,21 +32,14 @@ public class Payment {
         }
     }
 
-    /**
-     * Default processing behaviour. Subclasses override this with logic
-     * appropriate to their own payment channel (credit card, e-wallet,
-     * cash on delivery, etc).
-     */
+    // Process payment
     public void processPayment() throws InvalidPaymentException {
         System.out.println("Processing generic payment of $"
                 + String.format("%.2f", amount) + "...");
         processed = true;
     }
 
-    /**
-     * Default receipt text. Subclasses override this to include
-     * channel-specific details (masked card number, wallet provider, etc).
-     */
+    // Generate receipt
     public String generateReceipt() {
         return "----- Receipt -----\n"
                 + "Payment ID : " + paymentId + "\n"

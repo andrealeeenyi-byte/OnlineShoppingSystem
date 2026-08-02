@@ -16,6 +16,7 @@ public class EWalletPayment extends Payment {
         this.walletId = walletId;
     }
 
+    // EWallet Details
     private void validateWalletDetails(String walletProvider, String walletId)
             throws InvalidPaymentException {
         if (walletProvider == null || walletProvider.isBlank()) {
@@ -26,7 +27,7 @@ public class EWalletPayment extends Payment {
         }
     }
 
-    @Override
+    // Process payment
     public void processPayment() throws InvalidPaymentException {
         // Simulate calling the e-wallet provider's API.
         System.out.println("Requesting $" + String.format("%.2f", amount)
@@ -34,7 +35,7 @@ public class EWalletPayment extends Payment {
         processed = true;
     }
 
-    @Override
+    // Generate receipt
     public String generateReceipt() {
         return "----- Receipt -----\n"
                 + "Payment ID : " + paymentId + "\n"

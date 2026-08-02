@@ -8,9 +8,8 @@ public class CreditCardPayment extends Payment {
     private final String cvv;
     private final String expiryDate; // format: MM/YY
 
-    public CreditCardPayment(String paymentId, double amount, String payerName,
-                              String cardNumber, String cvv, String expiryDate)
-            throws InvalidPaymentException {
+    public CreditCardPayment(String paymentId, double amount, String payerName, String cardNumber, String cvv, String expiryDate)
+    						throws InvalidPaymentException {
         super(paymentId, amount, payerName);
         validateCardDetails(cardNumber, cvv, expiryDate);
         this.cardNumber = cardNumber;
@@ -18,6 +17,7 @@ public class CreditCardPayment extends Payment {
         this.expiryDate = expiryDate;
     }
 
+    // Card Details
     private void validateCardDetails(String cardNumber, String cvv, String expiryDate)
             throws InvalidPaymentException {
         if (cardNumber == null || !cardNumber.matches("\\d{16}")) {
@@ -33,16 +33,14 @@ public class CreditCardPayment extends Payment {
         }
     }
 
-    @Override
+    // Process payment
     public void processPayment() throws InvalidPaymentException {
-        // In a real system this would call a payment gateway / bank API.
-        // Here we simulate the channel-specific processing step.
         System.out.println("Charging $" + String.format("%.2f", amount)
                 + " to card ending in " + maskedCardNumber() + "...");
         processed = true;
     }
 
-    @Override
+    // Generate receipt
     public String generateReceipt() {
         return "----- Receipt -----\n"
                 + "Payment ID : " + paymentId + "\n"
