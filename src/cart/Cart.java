@@ -32,7 +32,7 @@ public class Cart {
 		}
 		if (existing == null) {
 			items.add(new OrderItem(product, quantity));
-			System.out.println(quantity + " x " + product.getName() + "added to cart.");
+			System.out.println(quantity + " x " + product.getName() + " added to cart.");
 		} else {
 			existing.increaseQuantity(quantity);
 			System.out.println("Updated " + product.getName() + " quantity to " + existing.getQuantity() + ".");
@@ -96,7 +96,7 @@ public class Cart {
             System.out.printf("%-4d %s%n", no++, item.toString());
         }
         System.out.println("-----------------------------------------------------------");
-        System.out.printf("Items: %d%38s RM%.2f%n", getTotalQuantity(), "TOTAL:", calculateTotal());
+        System.out.printf("Items: %-4d%35s RM%.2f%n", getTotalQuantity(), "TOTAL:", calculateTotal());
         System.out.println("===================================");
 	}
 	
