@@ -27,7 +27,7 @@ public abstract class User {
         setUsername(Username);
         setPassword(Password);
         setEmail(Email);
-        userList.add(this); // Added so Admin is tracked as well
+        userList.add(this);
     }
 
     public String getUserID() {
