@@ -34,6 +34,20 @@ public class Inventory {
         return true;
     }
 	
+	//Helper method to return copy of the product list
+	public List<Product> getProducts() {
+        return new ArrayList<>(this.products);
+    }
+
+    // Private helper method required by restock() and updateStock()
+    private Product requireProduct(String productId) {
+        Product target = findById(productId);
+        if (target == null) {
+            throw new IllegalArgumentException("Product with ID '" + productId + "' not found.");
+        }
+        return target;
+    }
+	
 	//Restock (add product quantity)
 	public void restock(String productID, int amount) throws InvalidQuantityException {
         Product target = requireProduct(productID);
