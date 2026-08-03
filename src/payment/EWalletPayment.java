@@ -4,7 +4,7 @@ import exception.InvalidPaymentException;
 
 public class EWalletPayment extends Payment {
 
-    private final String walletProvider; // e.g. "GCash", "PayPal", "GrabPay"
+    private final String walletProvider; // e.g. "PayPal", "GrabPay"
     private final String walletId;       // account/phone/email identifier
 
     public EWalletPayment(String paymentId, double amount, String payerName,
@@ -20,7 +20,7 @@ public class EWalletPayment extends Payment {
     private void validateWalletDetails(String walletProvider, String walletId)
             throws InvalidPaymentException {
         if (walletProvider == null || walletProvider.isBlank()) {
-            throw new InvalidPaymentException("Wallet provider must be specified.");
+            throw new InvalidPaymentException("Wallet provider cannot be blank.");
         }
         if (walletId == null || walletId.isBlank()) {
             throw new InvalidPaymentException("Wallet ID cannot be blank.");

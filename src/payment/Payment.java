@@ -21,14 +21,14 @@ public class Payment {
     private void validateCommon(String paymentId, double amount, String payerName)
             throws InvalidPaymentException {
         if (paymentId == null || paymentId.isBlank()) {
-            throw new InvalidPaymentException("Payment ID cannot be null or blank.");
+            throw new InvalidPaymentException("Payment ID cannot be blank.");
         }
         if (amount <= 0) {
             throw new InvalidPaymentException(
                     "Payment amount must be greater than zero. Got: " + amount);
         }
         if (payerName == null || payerName.isBlank()) {
-            throw new InvalidPaymentException("Payer name cannot be null or blank.");
+            throw new InvalidPaymentException("Payer name cannot be blank.");
         }
     }
 
