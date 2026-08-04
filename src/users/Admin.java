@@ -13,6 +13,10 @@ public class Admin extends User {
 	
 	private Inventory inventory;
 	
+	public void setInventory(Inventory inventory) {
+		this.inventory = inventory;
+	}
+	
     public Admin() {
         super("A100", "Admin", "123456", "admin@gmail.com");
     }
@@ -116,6 +120,7 @@ public class Admin extends User {
                 break;
                 
             case 2: //find product by ID
+            	inventory.displayAll();
             	System.out.print("Enter Product ID: ");
                 String searchId = scanner.nextLine();
                 Product foundProduct = inventory.findById(searchId);
@@ -200,6 +205,7 @@ public class Admin extends User {
                 	break;
                 	
             case 5: //remove product
+            	inventory.displayAll();
             	System.out.print("Enter Product ID to remove: ");
                 String removeId = scanner.nextLine();
                 boolean removed = inventory.removeProduct(removeId);
@@ -212,6 +218,7 @@ public class Admin extends User {
                 break;
             
             case 6: //restock product
+            	inventory.displayAll();
             	System.out.print("Enter Product ID to restock: ");
                 String restockId = scanner.nextLine();
                 System.out.print("Enter quantity to add: ");

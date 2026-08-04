@@ -2,25 +2,33 @@ package users;
 
 import products.Inventory;
 import products.Product;
+import cart.Cart;
 import java.util.List;
 import java.util.Scanner;
-import java.util.Scanner;
+
 
 public class Customer extends User {
 
 	private Inventory inventory;
+	private Cart cart;
 	
 	public Customer(String Username, String Email, String Password, Inventory inventory) {
         super(Username, Password, Email);
         this.inventory = inventory;
+        this.cart = new Cart(this);
 	}
 	
     public Customer(String Username, String Email, String Password) {
         super(Username, Password, Email);
+        this.cart = new Cart(this);
     }
     
     public void setInventory(Inventory inventory) {
         this.inventory = inventory;
+    }
+    
+    public Cart getCart() {
+    	return cart;
     }
 
     @Override
@@ -32,7 +40,7 @@ public class Customer extends User {
             System.out.println("1. Browse & Search Products");
             System.out.println("2. View Account Detail");
             System.out.println("3. Update Account Detail");
-            System.out.println("4. Logout");
+            System.out.println("4. Back to Customer Menu");
             System.out.print("Enter your choice: ");
             int choice;
             try {
@@ -112,7 +120,7 @@ public class Customer extends User {
                 }
                 break;
             case 4:
-                System.out.println("Logging out...");
+                System.out.println("Returning to Customer Menu...");
                 return;
             default:
                 System.out.println("Invalid choice! Please select 1, 2, or 3.");

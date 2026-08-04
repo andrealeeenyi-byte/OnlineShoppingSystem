@@ -28,7 +28,7 @@ public class Electronics extends Product{
         System.out.println("Brand         : " + brand);
         System.out.println("Warranty      : " + warrantyMonths + " month(s)");
         System.out.printf("Base Price    : RM%.2f%n", getBasePrice());
-        System.out.printf("Final Price   : RM%.2f (5% promo + warranty fee)%n", calculatePrice());
+        System.out.printf("Final Price   : RM%.2f (5%% promo + warranty fee)%n", calculatePrice());
         System.out.println("In Stock      : " + getStockQuantity());
         System.out.println("--------------------------------------------------");
 	}
