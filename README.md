@@ -27,7 +27,6 @@ OnlineShoppingSystem
 │   │       OrderItem.java
 │   │       
 │   ├── payment
-│   │       CashOnDelivery.java
 │   │       CreditCardPayment.java
 │   │       EWalletPayment.java
 │   │       Payment.java
