@@ -4,11 +4,9 @@ import java.util.Scanner;
 
 import cart.Cart;
 import cart.Order;
-import cart.OrderHistory;
 import exception.InvalidLoginException;
 import exception.InvalidPaymentException;
 import exception.InvalidQuantityException;
-import payment.CashOnDelivery;
 import payment.CreditCardPayment;
 import payment.EWalletPayment;
 import payment.Payment;
@@ -26,29 +24,27 @@ import util.InputValidator;
 //A complete full customer shopping session
 public class MainShoppingSystem {
 
-//set the cancel keyword to 0 (later use <3)
+	//set the cancel keyword to 0 (later use <3)
 	private static final String CANCEL_KEYWORD = "0";
 
 	private Inventory inventory;
-	private OrderHistory orderHistory;
 	private Scanner scan;
 
-//constructor
+	//constructor
 	public MainShoppingSystem() {
 		inventory = new Inventory();
-		orderHistory = new OrderHistory();
 		scan = new Scanner(System.in);
 		seedData();
 	}
 
-//entry point
+	//entry point
 	public static void main(String[] args) {
 		new MainShoppingSystem().start();
 	}
 
-//create a default admin account IMPORTANT IMPORTANT IMPORTANT
-//USE admin@gmail.com and 123456 to log in admin user acc.
-//samples products for the demo purposes
+	//created a default admin account IMPORTANT IMPORTANT IMPORTANT
+	//USE admin@gmail.com and 123456 to log in admin user acc.
+	//samples products for the demo purposes
 	private void seedData() {
 		Admin admin = new Admin();
 		admin.setInventory(inventory);  
@@ -62,9 +58,9 @@ public class MainShoppingSystem {
 		}
 	}
 
-//for the purpose of exiting a process (type 0 <CANCEL_KEYWORD>)
-//so it read every line in a multi-step process and detect for 0
-//once the user input 0, return null and exit the process
+	//for the purpose of exiting a process (type 0 <CANCEL_KEYWORD>)
+	//so it read every line in a multi-step process and detect for 0
+	//once the user input 0, return null and exit the process
 	private String readOrCancel(String label) {
 		System.out.print(label + " (or 0 to cancel): ");
 		String input = scan.nextLine();
@@ -74,7 +70,7 @@ public class MainShoppingSystem {
 		return input;
 	}
 
-//main menu
+	//main menu
 	private void start() {
 		int option = 0;
 		do {
@@ -100,7 +96,7 @@ public class MainShoppingSystem {
 		} while (option != 3);
 	}
 
-//register a customer, scanned all the field and check if the information are all unique
+	//register a customer, scanned all the field and check if the information are all unique
 	private void registerCustomer() {
 		System.out.println("\n--- Customer Registration ---");
 		System.out.println("(Enter 0 at any prompt to cancel registration.)");
@@ -156,7 +152,7 @@ public class MainShoppingSystem {
 		System.out.println("Please remember your User ID - you'll need it to verify your identity when updating your account details.");
 	}
 
-//reject if the username is taken
+	//reject if the username is taken
 	private boolean isUsernameTaken(String username) {
 		for (User u : User.userList) {
 			if (u.getUsername().equalsIgnoreCase(username)) {
@@ -166,7 +162,7 @@ public class MainShoppingSystem {
 		return false;
 	}
 
-//reject if the email is taken
+	//reject if the email is taken
 	private boolean isEmailTaken(String email) {
 		for (User u : User.userList) {
 			if (u.getEmail().equalsIgnoreCase(email)) {
@@ -176,7 +172,7 @@ public class MainShoppingSystem {
 		return false;
 	}
 
-//authenticates email then is categorised to different dashboard by user (customer or admin)
+	//authenticates email then is categorised to different dashboard by user (customer or admin)
 	private void login() {
 		System.out.println("\n--- Login ---");
 		System.out.println("(Enter 0 at any prompt to cancel.)");
@@ -208,7 +204,7 @@ public class MainShoppingSystem {
 		}
 	}
 
-//verify inputed email and password , throwing InvalidLoginException if either check fails.
+	//verify inputed email and password , throwing InvalidLoginException if either check fails.
 	private User authenticateUser(String email, String password) throws InvalidLoginException {
 		for (User u : User.userList) {
 			if (u.getEmail().equalsIgnoreCase(email)) {
@@ -222,36 +218,34 @@ public class MainShoppingSystem {
 		throw new InvalidLoginException("No account found with email '" + email + "'.");
 	}
 
-//Customer session (downward)
+	//Customer session (downward)
 
-//most outer layer of logged in customer's menu (dashboard, cart, order history, logout)
+	//most outer layer of logged in customer's menu (dashboard, cart, logout)
 	private void customerSession(Customer customer) {
 		int choice = 0;
 		do {
 			System.out.println("\n===== Customer Menu =====");
 			System.out.println("1. Account Dashboard (browse products, manage account)");
 			System.out.println("2. My Cart & Checkout");
-			System.out.println("3. View Order History");
-			System.out.println("4. Logout");
-			System.out.print("Enter your choice (1..4): ");
+			System.out.println("3. Logout");
+			System.out.print("Enter your choice (1..3): ");
 
 			try {
 				choice = Integer.parseInt(scan.nextLine().trim());
 				switch (choice) {
 				case 1: customer.showDashboard(); break;  
 				case 2: manageCart(customer); break;
-				case 3: orderHistory.displayHistory(customer); break;
-				case 4: System.out.println("Logging out..."); break;
+				case 3: System.out.println("Logging out..."); break;
 				default: System.out.println("Invalid choice. Please try again.");
 				}
 			} catch (NumberFormatException e) {
 				System.out.println("Invalid input. Please enter a number.");
 				choice = 0;
 			}
-		} while (choice != 4);
+		} while (choice != 3);
 	}
 
-//	cart menu (view,add, remove, update quantity, to checkout page)
+	//	cart menu (view,add, remove, update quantity, to checkout page)
 	private void manageCart(Customer customer) {
 		Cart cart = customer.getCart();  
 		boolean back = false;
@@ -355,7 +349,7 @@ public class MainShoppingSystem {
 		}
 	}
 
-//Built order accordingly to the cart, loop on payment until succeeds, payment canceled or stock run out
+	//Built order accordingly to the cart, loop on payment until succeeds, payment canceled or stock run out
 	private void checkout(Customer customer, Cart cart) {
 		if (cart.isEmpty()) {
 			System.out.println("Your cart is empty. Add some items before checking out.");
@@ -378,14 +372,13 @@ public class MainShoppingSystem {
 		while (!paid) {
 			System.out.println("1. Credit Card");
 			System.out.println("2. E-Wallet");
-			System.out.println("3. Cash on Delivery");
 			System.out.print("Enter choice (or 0 to cancel checkout): ");
 
 			int payChoice;
 			try {
 				payChoice = Integer.parseInt(scan.nextLine().trim());
 			} catch (NumberFormatException e) {
-				System.out.println("Invalid input. Please enter 1, 2, 3, or 0 to cancel.\n");
+				System.out.println("Invalid input. Please enter 1, 2, or 0 to cancel.\n");
 				continue;
 			}
 
@@ -420,21 +413,13 @@ public class MainShoppingSystem {
 					break;
 				}
 
-				case 3: {
-					String address = readOrCancel("Enter delivery address");
-					if (address == null) { System.out.println("Checkout cancelled."); order.cancelOrder(); return; }
-					payment = new CashOnDelivery(paymentId, order.getTotalAmount(), customer.getUsername(), address);
-					break;
-				}
-
 				default:
-					System.out.println("Invalid payment method. Please select 1, 2, 3, or 0 to cancel.\n");
+					System.out.println("Invalid payment method. Please select 1, 2, or 0 to cancel.\n");
 					continue;
 				}
 
 				payment.processPayment();
 				order.confirmOrder();
-				orderHistory.addOrder(order);
 				cart.clear();
 
 				System.out.println("\nOrder placed successfully!");
