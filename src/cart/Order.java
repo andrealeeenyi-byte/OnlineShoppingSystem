@@ -11,7 +11,7 @@ import users.Customer;
 public class Order {
 	
 	public enum OrderStatus {
-		PENDING, PAID, SIPPED, DELIOVERED, CANCELLED
+		PENDING, PAID, SHIPPED, DELIVERED, CANCELLED
 	}
 	
 	private static int orderCounter = 1000;
@@ -61,7 +61,7 @@ public class Order {
 	public void cancelOrder() {
 		if (status == OrderStatus.PENDING) {
 			this.status = OrderStatus.CANCELLED;
-			System.out.println("Order " + orderID + " has been calcelled.");
+			System.out.println("Order " + orderID + " has been cancelled.");
 		} else {
 			System.out.println("Order " + orderID + " cannot be cancelled (status: " + status + ").");
 		}

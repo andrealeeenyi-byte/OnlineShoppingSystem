@@ -10,7 +10,7 @@ public class OrderItem {
 	
 	public OrderItem(Product product, int quantity) throws InvalidQuantityException {
 		if (product == null) {
-			throw new IllegalArgumentException("Prodcut cannot be null.");
+			throw new IllegalArgumentException("Product cannot be null.");
 		}
 		if (quantity <= 0) {
 			throw new InvalidQuantityException("Quantity must be greater than 0.");
